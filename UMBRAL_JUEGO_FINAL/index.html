@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMBRAL — Escape de la última señal</title>
+    <meta name="description" content="Videojuego de plataformas 2D cyberpunk desarrollado con Phaser 3.">
+    <link rel="icon" href="assets/sprites/emp_device.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Contenedor donde Phaser crea el lienzo del juego -->
+    <main id="game" aria-label="UMBRAL — Escape de la última señal"></main>
+    <noscript>Este juego necesita JavaScript activado.</noscript>
+
+    <!-- Motor (Phaser 3, licencia MIT) -->
+    <script src="lib/phaser.min.js"></script>
+
+    <!-- Configuración y datos -->
+    <script src="js/config.js"></script>
+    <script src="js/data/story.js"></script>
+    <script src="js/data/levels.js"></script>
+
+    <!-- Sistemas -->
+    <script src="js/systems/SaveSystem.js"></script>
+    <script src="js/systems/AudioSystem.js"></script>
+    <script src="js/systems/InputSystem.js"></script>
+    <script src="js/systems/UI.js"></script>
+    <script src="js/systems/TextureFactory.js"></script>
+    <script src="js/systems/Progression.js"></script>
+    <script src="js/systems/LevelBuilder.js"></script>
+    <script src="js/systems/Effects.js"></script>
+
+    <!-- Entidades -->
+    <script src="js/entities/Player.js"></script>
+    <script src="js/entities/Enemies.js"></script>
+    <script src="js/entities/Hazards.js"></script>
+    <script src="js/entities/Interactables.js"></script>
+
+    <!-- Escenas -->
+    <script src="js/scenes/BootScene.js"></script>
+    <script src="js/scenes/MenuScene.js"></script>
+    <script src="js/scenes/StoryScene.js"></script>
+    <script src="js/scenes/GameScene.js"></script>
+    <script src="js/scenes/HUDScene.js"></script>
+    <script src="js/scenes/PauseScene.js"></script>
+    <script src="js/scenes/OptionsScene.js"></script>
+    <script src="js/scenes/ResultScene.js"></script>
+
+    <!-- Arranque -->
+    <script src="js/main.js"></script>
+</body>
+</html>

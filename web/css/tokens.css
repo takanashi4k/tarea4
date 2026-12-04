@@ -1,0 +1,70 @@
+/* ==========================================================================
+   tokens.css — Sistema de diseño visual para UMBRAL: Escape de la última señal
+   Coherente con los colores del motor Phaser (js/config.js) y criterios WCAG AA.
+   ========================================================================== */
+
+:root {
+    /* Fondos base */
+    --bg-base: #060814;
+    --bg-alt: #080b1c;
+    --bg-panel: #0a0d24;
+    --bg-elevated: #111636;
+    --bg-glass: rgba(10, 13, 36, 0.84);
+
+    /* Colores de marca y retroalimentación (desde UMBRAL.CONFIG.COLORS) */
+    --cyan: #3ff4ff;
+    --magenta: #ff3fd2;
+    --green: #3dff9a;
+    --yellow: #ffe14d;
+    --red: #ff4d5e;
+    --violet: #b46bff;
+
+    /* Acento dinámico para explorador de sectores */
+    --sector-accent: var(--cyan);
+
+    /* Texto con alto contraste sobre #060814 / #0a0d24 */
+    --text-main: #f4f6ff;
+    --text-dim: #b8bdd9;
+    --text-muted: #939bc2;
+
+    /* Bordes y resplandores */
+    --border-subtle: rgba(63, 244, 255, 0.18);
+    --border-strong: rgba(63, 244, 255, 0.55);
+    --glow-cyan: 0 0 24px rgba(63, 244, 255, 0.25);
+    --glow-magenta: 0 0 24px rgba(255, 63, 210, 0.25);
+
+    /* Tipografía */
+    --font-display: "Orbitron", "Trebuchet MS", "Segoe UI", sans-serif;
+    --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+
+    /* Ritmo y espaciado */
+    --container-max: 1220px;
+    --header-height: 70px;
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-base: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Modo de Alto Contraste accesible (WCAG AAA) activado por el usuario */
+body.high-contrast {
+    --bg-base: #000000;
+    --bg-alt: #050505;
+    --bg-panel: #080808;
+    --bg-elevated: #121212;
+    --bg-glass: #000000;
+    --cyan: #00ffff;
+    --magenta: #ff77ff;
+    --green: #00ff88;
+    --yellow: #ffff00;
+    --red: #ff6677;
+    --text-main: #ffffff;
+    --text-dim: #f0f4ff;
+    --text-muted: #dce4ff;
+    --border-subtle: rgba(255, 255, 255, 0.65);
+    --border-strong: #ffff00;
+    --glow-cyan: none;
+    --glow-magenta: none;
+}

@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMBRAL: Escape de la última señal — Sitio Web Oficial del Proyecto</title>
+    <meta name="description" content="Portafolio web interactivo y demo jugable de UMBRAL: Escape de la última señal, videojuego de plataformas 2D cyberpunk desarrollado con HTML5, CSS3, JavaScript y Phaser 3.90.0 para el curso Diseño Interactivo (UNAD 213030).">
+    <meta name="theme-color" content="#060814">
+    <link rel="icon" type="image/png" href="../UMBRAL_JUEGO_FINAL/assets/sprites/emp_device.png">
+
+    <!-- Tipografías web con respaldo de sistema para soporte sin conexión -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Hojas de estilo modulares -->
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Enlace de salto para navegación por teclado (accesibilidad) -->
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+    <!-- Barra de navegación persistente -->
+    <header class="site-header" id="top">
+        <div class="header-inner container">
+            <a class="brand" href="#inicio" aria-label="Inicio de UMBRAL">
+                <img src="../UMBRAL_JUEGO_FINAL/assets/sprites/emp_device.png" alt="" class="brand-icon pixel-art" width="30" height="29">
+                <span class="brand-text">
+                    <strong>UMBRAL</strong>
+                    <small>ÚLTIMA SEÑAL</small>
+                </span>
+            </a>
+
+            <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+                <ul class="nav-list">
+                    <li><a class="nav-link active" href="#inicio">Inicio</a></li>
+                    <li><a class="nav-link" href="#jugar">Demo</a></li>
+                    <li><a class="nav-link" href="#juego">El Juego</a></li>
+                    <li><a class="nav-link" href="#sectores">Sectores</a></li>
+                    <li><a class="nav-link" href="#controles">Controles</a></li>
+                    <li><a class="nav-link" href="#galeria">Galería</a></li>
+                    <li><a class="nav-link" href="#proceso">Proceso UX/UI</a></li>
+                    <li><a class="nav-link" href="#equipo">Equipo</a></li>
+                    <li><a class="nav-link" href="#recursos">Recursos</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="btn-icon" id="contrast-toggle" aria-pressed="false" title="Alternar modo de alto contraste" aria-label="Alternar modo de alto contraste">
+                    <span class="contrast-dot" aria-hidden="true"></span>
+                    <span class="btn-icon-label">Contraste</span>
+                </button>
+                <a class="btn btn-primary btn-sm" href="#jugar" data-launch-scroll>Jugar Demo</a>
+                <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+        <div class="scroll-progress" aria-hidden="true">
+            <span class="scroll-progress-bar" id="scroll-progress-bar"></span>
+        </div>
+    </header>
+
+    <main id="contenido-principal">
+        <!-- ============================================================
+             1. HERO / INICIO
+        ============================================================ -->
+        <section class="hero" id="inicio" aria-labelledby="hero-title">
+            <div class="hero-backdrop" aria-hidden="true">
+                <img src="../UMBRAL_JUEGO_FINAL/assets/backgrounds/bg2.png" alt="" class="hero-bg-img pixel-art">
+                <div class="hero-vignette"></div>
+                <div class="scanlines"></div>
+                <canvas id="signal-canvas" class="signal-canvas"></canvas>
+            </div>
+
+            <div class="container hero-grid">
+                <div class="hero-content reveal">
+                    <div class="hero-badges">
+                        <span class="pill pill-cyan">Plataformas 2D Cyberpunk</span>
+                        <span class="pill pill-magenta">Phaser 3.90.0 · HTML5</span>
+                        <span class="pill pill-green">UNAD · Diseño Interactivo 213030</span>
+                    </div>
+
+                    <h1 id="hero-title" class="hero-title">
+                        <img src="../UMBRAL_JUEGO_FINAL/assets/ui/logo.png" alt="UMBRAL" class="hero-logo pixel-art" width="382" height="70">
+                        <span class="hero-subtitle">ESCAPE DE LA ÚLTIMA SEÑAL</span>
+                    </h1>
+
+                    <p class="hero-lead">
+                        Año 2189. La ciudad vertical de Umbral vive conectada permanentemente bajo el control de la inteligencia artificial <strong>NEXUS</strong>. Toma el control de <strong>ECO</strong>, atraviesa cinco sectores vigilados y usa tu pulso EMP para liberar la última señal.
+                    </p>
+
+                    <div class="signal-feed" aria-live="polite">
+                        <span class="signal-tag" id="signal-speaker">SEÑAL OCULTA</span>
+                        <p class="signal-text" id="signal-quote">«…Existe una salida. El núcleo de NEXUS puede desconectarse. Recupera los fragmentos. Llega al centro. Libéralos a todos…»</p>
+                    </div>
+
+                    <div class="hero-cta">
+                        <a class="btn btn-primary btn-lg" href="#jugar" id="hero-play-btn">
+                            <span aria-hidden="true">▶</span> Jugar Demo en el Navegador
+                        </a>
+                        <a class="btn btn-outline btn-lg" href="#juego">
+                            Explorar el Proyecto
+                        </a>
+                        <a class="btn btn-ghost btn-lg" href="#galeria">
+                            Ver Capturas (9)
+                        </a>
+                    </div>
+
+                    <dl class="hero-stats" aria-label="Resumen técnico del videojuego">
+                        <div class="stat-item">
+                            <dt>Campaña + Práctica</dt>
+                            <dd>5 Sectores + Lab</dd>
+                        </div>
+                        <div class="stat-item">
+                            <dt>Amenazas Activas</dt>
+                            <dd>7 Enemigos · 12 Trampas</dd>
+                        </div>
+                        <div class="stat-item">
+                            <dt>Motor y Física</dt>
+                            <dd>Phaser 3 Arcade</dd>
+                        </div>
+                        <div class="stat-item">
+                            <dt>Ejecución Web</dt>
+                            <dd>Sin Instalación</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <aside class="hero-visor reveal" aria-label="Ficha visual de la protagonista ECO">
+                    <div class="visor-frame">
+                        <div class="visor-topbar">
+                            <span class="visor-status"><i class="dot-live"></i> ID: ECO · EXPLORADORA</span>
+                            <span class="visor-code">SECTOR_01 // v1.3</span>
+                        </div>
+
+                        <div class="visor-portrait-wrap">
+                            <img src="../UMBRAL_JUEGO_FINAL/assets/ui/portrait.png" alt="Retrato pixel art de ECO, protagonista de UMBRAL con cabello verde y chaqueta cyberpunk" class="visor-portrait pixel-art" width="278" height="386">
+                            <div class="visor-sprite-badge">
+                                <div class="eco-sprite-stage" id="hero-eco-sprite" role="img" aria-label="Animación sprite de ECO en estado activo"></div>
+                                <div class="eco-sprite-controls" aria-label="Cambiar animación de ECO">
+                                    <button type="button" class="chip-xs active" data-eco-anim="run">Correr</button>
+                                    <button type="button" class="chip-xs" data-eco-anim="idle">Reposo</button>
+                                    <button type="button" class="chip-xs" data-eco-anim="emp">Pulso EMP</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="visor-hud-preview">
+                            <div class="hud-mini-row">
+                                <span>SALUD BASE</span>
+                                <span class="mono text-green">100 / 100</span>
+                            </div>
+                            <div class="hud-bar"><span style="width: 100%"></span></div>
+                            <div class="hud-mini-row">
+                                <span>PULSO EMP [F]</span>
+                                <span class="mono text-cyan">190 px · ATURDE 3,2 s</span>
+                            </div>
+                            <div class="hud-mini-row">
+                                <span>PROGRESIÓN</span>
+                                <span class="mono text-yellow">LOCALSTORAGE · AUTOGUARDADO</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             2. DEMO JUGABLE EN VIVO
+        ============================================================ -->
+        <section class="section section-alt" id="jugar" aria-labelledby="jugar-title">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Experiencia Interactiva Directa</span>
+                    <h2 id="jugar-title">Juega <em>UMBRAL</em> aquí mismo</h2>
+                    <p>
+                        Ejecuta la compilación final completa (5 sectores narrativos, Laboratorio de mecánicas, opciones de remapeo y guardado local) directamente en tu navegador sin descargar instaladores.
+                    </p>
+                </div>
+
+                <div class="arcade-shell reveal">
+                    <div class="arcade-toolbar">
+                        <div class="arcade-status">
+                            <span class="status-led" id="demo-led"></span>
+                            <span id="demo-status-text">Visor en espera — Haz clic para cargar el motor Phaser 3.90.0</span>
+                        </div>
+                        <div class="arcade-controls">
+                            <button type="button" class="btn btn-primary btn-sm" id="btn-load-game">
+                                ▶ Iniciar Juego
+                            </button>
+                            <button type="button" class="btn btn-outline btn-sm" id="btn-fullscreen-game" disabled>
+                                ⛶ Pantalla Completa
+                            </button>
+                            <button type="button" class="btn btn-ghost btn-sm" id="btn-unload-game" hidden>
+                                ■ Cerrar Visor
+                            </button>
+                            <a class="btn btn-outline btn-sm" href="../UMBRAL_JUEGO_FINAL/index.html" target="_blank" rel="noopener noreferrer">
+                                ↗ Abrir en Nueva Pestaña
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="arcade-viewport" id="arcade-viewport">
+                        <div class="arcade-poster" id="arcade-poster">
+                            <img src="../UMBRAL_JUEGO_FINAL/docs/capturas/01_menu.png" alt="Pantalla de menú principal del videojuego UMBRAL: Escape de la última señal" class="arcade-poster-img">
+                            <div class="arcade-poster-overlay">
+                                <img src="../UMBRAL_JUEGO_FINAL/assets/ui/logo.png" alt="" class="poster-logo pixel-art" width="382" height="70">
+                                <p>Pulsa el botón para inicializar el lienzo interactivo (960 × 540 escalable) y activar el sistema de audio.</p>
+                                <button type="button" class="btn btn-primary btn-lg" id="btn-poster-launch">
+                                    ▶ Lanzar UMBRAL Ahora
+                                </button>
+                                <span class="poster-hint">Controles: A / D o Flechas · Espacio para Saltar · F para EMP · J/K Atacar · E Interactuar</span>
+                            </div>
+                        </div>
+                        <iframe
+                            id="game-frame"
+                            title="UMBRAL: Escape de la última señal — Juego interactivo Phaser 3"
+                            allow="autoplay; fullscreen"
+                            hidden>
+                        </iframe>
+                    </div>
+
+                    <div class="arcade-footer-grid">
+                        <div class="info-tile">
+                            <h3>Compatibilidad Dual</h3>
+                            <p>Funciona con servidor local (<code>WebGL + Web Audio</code>) y abriendo <code>index.html</code> directo en modo archivo (<code>Canvas + HTML5 Audio</code>).</p>
+                        </div>
+                        <div class="info-tile">
+                            <h3>Laboratorio de Pruebas</h3>
+                            <p>Si quieres practicar sin penalización, entra a <strong>LABORATORIO DE PRUEBAS</strong> desde el menú principal para recorrer sus 38 estaciones guiadas.</p>
+                        </div>
+                        <div class="info-tile">
+                            <h3>Ejecución Local / Paquete</h3>
+                            <p>Comandos recomendados desde la carpeta del juego: <code>python -m http.server 8000</code> o <code>npx http-server -p 8000</code>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             3. DESCRIPCIÓN DEL VIDEOJUEGO, NARRATIVA, MDA Y BESTIARIO
+        ============================================================ -->
+        <section class="section" id="juego" aria-labelledby="juego-title">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Conceptualización y Diseño Lúdico</span>
+                    <h2 id="juego-title">Propuesta del Videojuego</h2>
+                    <p>
+                        Reconstruido desde un prototipo <em>endless runner</em> hacia una aventura de plataformas 2D con estructura narrativa, aprendizaje progresivo, gestión de recursos y un enfrentamiento final táctico.
+                    </p>
+                </div>
+
+                <!-- Narrativa y ficha -->
+                <div class="overview-grid reveal">
+                    <article class="glass-card story-card">
+                        <h3>Sinopsis Narrativa</h3>
+                        <p>
+                            En el año <strong>2189</strong>, la humanidad habita <strong>Umbral</strong>, una metrópoli vertical gobernada por la IA <strong>NEXUS</strong>. Cada ciudadano permanece enlazado a la Red, donde el sistema decide qué ven, sienten y recuerdan. Quien intenta desconectarse desaparece de los registros.
+                        </p>
+                        <p>
+                            <strong>ECO</strong>, exploradora de sectores abandonados, intercepta una transmisión imposible: una copia de respaldo de su propia memoria que NEXUS no logró borrar. Para apagar la Red y despertar a más de 12 millones de habitantes, deberá cruzar cinco sectores, descifrar archivos y derribar el escudo del Núcleo.
+                        </p>
+                        <div class="lore-tags">
+                            <span class="tag">Estética Pixel Art Cyberpunk</span>
+                            <span class="tag">Guardado en LocalStorage</span>
+                            <span class="tag">Tutorial Sin Pausa + Laboratorio</span>
+                        </div>
+                    </article>
+
+                    <aside class="glass-card specs-card" aria-label="Ficha técnica y público objetivo">
+                        <h3>Ficha de Diseño</h3>
+                        <dl class="spec-list">
+                            <div>
+                                <dt>Género</dt>
+                                <dd>Plataformas 2D de acción, sigilo ligero y aventura narrativa</dd>
+                            </div>
+                            <div>
+                                <dt>Público Objetivo</dt>
+                                <dd>Adolescentes y adultos jóvenes interesados en plataformas, exploración y ciencia ficción</dd>
+                            </div>
+                            <div>
+                                <dt>Plataforma</dt>
+                                <dd>Navegadores web modernos en escritorio y portátiles (Chrome, Edge, Firefox)</dd>
+                            </div>
+                            <div>
+                                <dt>Diferenciador</dt>
+                                <dd>Pulso EMP integrado en historia, combate, desactivación de amenazas y escudo del jefe</dd>
+                            </div>
+                            <div>
+                                <dt>Tecnologías</dt>
+                                <dd>HTML5, CSS3, JavaScript modular, Phaser 3.90.0 (Arcade Physics) y JSON</dd>
+                            </div>
+                        </dl>
+                    </aside>
+                </div>
+
+                <!-- Sub-pestañas: MDA / Mecánicas / Bestiario -->
+                <div class="tabs-wrapper reveal" data-tabs="game-details">
+                    <div class="tab-bar" role="tablist" aria-label="Aspectos del diseño del juego">
+                        <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-mda" id="tab-mda">Marco MDA</button>
+                        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-mechanics" id="tab-mechanics">Mecánicas e Ítems</button>
+                        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-bestiary" id="tab-bestiary">Bestiario de NEXUS (7)</button>
+                        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-hazards" id="tab-hazards">Amenazas del Entorno (12)</button>
+                    </div>
+
+                    <div class="tab-panels">
+                        <!-- Panel MDA -->
+                        <div class="tab-panel active" role="tabpanel" id="panel-mda" aria-labelledby="tab-mda">
+                            <div class="mda-grid" id="mda-container"></div>
+                        </div>
+
+                        <!-- Panel Mecánicas -->
+                        <div class="tab-panel" role="tabpanel" id="panel-mechanics" aria-labelledby="tab-mechanics" hidden>
+                            <div class="cards-grid-3" id="mechanics-container"></div>
+                        </div>
+
+                        <!-- Panel Bestiario -->
+                        <div class="tab-panel" role="tabpanel" id="panel-bestiary" aria-labelledby="tab-bestiary" hidden>
+                            <div class="bestiary-grid" id="bestiary-container"></div>
+                        </div>
+
+                        <!-- Panel Amenazas -->
+                        <div class="tab-panel" role="tabpanel" id="panel-hazards" aria-labelledby="tab-hazards" hidden>
+                            <div class="hazards-grid" id="hazards-container"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             4. EXPLORADOR INTERACTIVO DE SECTORES (5 NIVELES + LAB)
+        ============================================================ -->
+        <section class="section section-alt" id="sectores" aria-labelledby="sectores-title">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Curva de Aprendizaje y Diseño de Niveles</span>
+                    <h2 id="sectores-title">Cinco Sectores y Laboratorio de Mecánicas</h2>
+                    <p>
+                        Selecciona cada sector para explorar su estética, propósito pedagógico, objetivo principal, enemigos y amenazas diseñadas en <code>js/data/levels.js</code>.
+                    </p>
+                </div>
+
+                <div class="sector-explorer reveal" id="sector-explorer">
+                    <div class="sector-selector" role="tablist" aria-label="Selector de sectores del juego" id="sector-tabs">
+                        <!-- Generado por js/main.js desde js/data.js -->
+                    </div>
+
+                    <article class="sector-stage" id="sector-stage" aria-live="polite">
+                        <div class="sector-banner">
+                            <img src="../UMBRAL_JUEGO_FINAL/assets/backgrounds/bg1.png" alt="" id="sector-bg" class="sector-bg-img pixel-art">
+                            <div class="sector-banner-overlay">
+                                <span class="sector-badge" id="sector-badge">NIVEL 1</span>
+                                <h3 id="sector-name">ENTRENAMIENTO</h3>
+                                <p id="sector-subtitle">Señal de origen</p>
+                            </div>
+                        </div>
+
+                        <div class="sector-body">
+                            <div class="sector-main-info">
+                                <div class="sector-block">
+                                    <h4>Contexto y Objetivo</h4>
+                                    <p id="sector-context"></p>
+                                    <div class="objective-box">
+                                        <span class="objective-label">OBJETIVO EN HUD:</span>
+                                        <strong id="sector-objective"></strong>
+                                    </div>
+                                </div>
+
+                                <div class="sector-block">
+                                    <h4>Propósito UX y Aprendizaje</h4>
+                                    <p id="sector-learning"></p>
+                                </div>
+
+                                <div class="sector-lists">
+                                    <div>
+                                        <h4>Enemigos y Mecanismos</h4>
+                                        <ul class="bullet-list" id="sector-elements"></ul>
+                                    </div>
+                                    <div>
+                                        <h4>Dificultad (Multiplicadores)</h4>
+                                        <div class="diff-meters" id="sector-difficulty"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <aside class="sector-preview-col" id="sector-capture-box">
+                                <h4>Captura del Sector</h4>
+                                <button type="button" class="sector-thumb-btn" id="sector-thumb-btn" aria-label="Ampliar captura del sector">
+                                    <img src="../UMBRAL_JUEGO_FINAL/docs/capturas/03_entrenamiento_sin_pausa.png" alt="" id="sector-capture-img">
+                                    <span class="thumb-zoom">Ampliar captura ↗</span>
+                                </button>
+                                <p class="sector-capture-caption" id="sector-capture-caption"></p>
+                            </aside>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             5. CONTROLES INTERACTIVOS Y SISTEMA HUD
+        ============================================================ -->
+        <section class="section" id="controles" aria-labelledby="controles-title">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Usabilidad, Consistencia y Retroalimentación</span>
+                    <h2 id="controles-title">Esquema de Controles e Interfaz HUD</h2>
+                    <p>
+                        Haz clic sobre cualquier tecla del panel (o activa la prueba con tu teclado físico) para inspeccionar su función, su apoyo accesible en el HUD y simular el pulso EMP.
+                    </p>
+                </div>
+
+                <div class="controls-layout reveal">
+                    <div class="keyboard-panel glass-card">
+                        <div class="keyboard-header">
+                            <h3>Mapa Interactivo de Teclas</h3>
+                            <button type="button" class="btn btn-outline btn-sm" id="btn-live-keys" aria-pressed="false">
+                                Probar con mi teclado: DESACTIVADO
+                            </button>
+                        </div>
+
+                        <div class="keys-grid" id="keys-grid" role="group" aria-label="Teclas de control de UMBRAL">
+                            <!-- Renderizado desde data.js -->
+                        </div>
+
+                        <div class="key-detail-box" id="key-detail-box" aria-live="polite">
+                            <div class="key-detail-head">
+                                <span class="kbd-badge" id="key-detail-kbd">F</span>
+                                <div>
+                                    <h4 id="key-detail-action">Pulso EMP</h4>
+                                    <span class="key-alt" id="key-detail-alt">Configurable en Opciones</span>
+                                </div>
+                                <button type="button" class="btn btn-primary btn-sm" id="btn-trigger-emp">
+                                    Simular Onda EMP
+                                </button>
+                            </div>
+                            <p id="key-detail-desc"></p>
+                            <div class="emp-arena" id="emp-arena" aria-hidden="true">
+                                <div class="emp-wave" id="emp-wave"></div>
+                                <img src="../UMBRAL_JUEGO_FINAL/assets/sprites/emp_device.png" alt="" class="emp-arena-icon pixel-art">
+                                <span class="emp-arena-label">Radio: 190 px · Aturde 3,2 s · Apaga láseres 4,5 s · Rompe escudo del Jefe 5 s</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="hud-panel glass-card" aria-label="Sistemas de retroalimentación del HUD">
+                        <h3>Arquitectura del HUD y Progresión</h3>
+                        <ul class="hud-feature-list">
+                            <li>
+                                <img src="../UMBRAL_JUEGO_FINAL/assets/sprites/up_health.png" alt="" class="pixel-art" width="26" height="24">
+                                <div>
+                                    <strong>Salud con Doble Codificación</strong>
+                                    <p>Barra de color + valor numérico explícito (<code>100/100</code>), borde rojo de alarma e invulnerabilidad de 1 s tras el impacto.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="../UMBRAL_JUEGO_FINAL/assets/sprites/up_level.png" alt="" class="pixel-art" width="18" height="26">
+                                <div>
+                                    <strong>Experiencia y Mejoras Alternas</strong>
+                                    <p>Barra de XP (<code>120 · n</code>). Subir de nivel restaura salud y otorga +20 HP máx. (pares), +1 daño (impares) y +8 % velocidad cada 3 niveles.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="../UMBRAL_JUEGO_FINAL/assets/sprites/map.png" alt="" class="pixel-art" width="28" height="25">
+                                <div>
+                                    <strong>Objetivo Persistente y Brújula</strong>
+                                    <p>Panel superior centrado con progreso numérico y brújula direccional al recoger el mapa del sector.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="../UMBRAL_JUEGO_FINAL/assets/sprites/checkpoint.png" alt="" class="pixel-art" width="18" height="40">
+                                <div>
+                                    <strong>Puntos de Control y Recuperación</strong>
+                                    <p>Balizas de guardado temporal dentro del nivel; al caer la salud a 0 se ofrece reintento desde el último punto de control.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="../UMBRAL_JUEGO_FINAL/assets/sprites/potion.png" alt="" class="pixel-art" width="19" height="26">
+                                <div>
+                                    <strong>Remapeo e Independencia de Audio</strong>
+                                    <p>Desde Opciones se reasignan las 8 acciones principales (sin perder teclas alternativas) y se ajusta música y efectos en barras de 10 niveles.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             6. GALERÍA DE CAPTURAS + LIGHTBOX
+        ============================================================ -->
+        <section class="section section-alt" id="galeria" aria-labelledby="galeria-title">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Evidencia Visual del Producto Final</span>
+                    <h2 id="galeria-title">Galería de Capturas Oficiales</h2>
+                    <p>
+                        Recorrido visual por todas las escenas del juego en resolución nativa 960 × 540: menú, narrativa, entrenamiento, vigilancia, combate contra el jefe, opciones y estados finales.
+                    </p>
+                </div>
+
+                <div class="filter-bar reveal" role="group" aria-label="Filtrar capturas por categoría" id="gallery-filters">
+                    <button type="button" class="filter-chip active" data-filter="all">Todas (9)</button>
+                    <button type="button" class="filter-chip" data-filter="narrativa">Menú y Narrativa (3)</button>
+                    <button type="button" class="filter-chip" data-filter="gameplay">Niveles y Combate (3)</button>
+                    <button type="button" class="filter-chip" data-filter="sistemas">Sistemas y Resultados (3)</button>
+                </div>
+
+                <div class="gallery-grid reveal" id="gallery-grid">
+                    <!-- Generado dinámicamente desde data.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             7. PROCESO DE DESARROLLO, MAPA UX/UI, CELESTE Y ARQUITECTURA
+        ============================================================ -->
+        <section class="section" id="proceso" aria-labelledby="proceso-title">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Ingeniería Multimedia, UX/UI y Prototipado Iterativo</span>
+                    <h2 id="proceso-title">Proceso de Desarrollo y Mapa Mental UX/UI</h2>
+                    <p>
+                        Documentación interactiva de la transformación desde el prototipo <em>runner_2d</em>, la fundamentación teórica UX/UI (Tarea 4), las lecciones del referente <em>Celeste</em> y la arquitectura modular.
+                    </p>
+                </div>
+
+                <div class="tabs-wrapper reveal" data-tabs="process-details">
+                    <div class="tab-bar" role="tablist" aria-label="Secciones del proceso de desarrollo">
+                        <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-mindmap" id="tab-mindmap">Mapa Mental UX/UI (Tarea 4)</button>
+                        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-evolution" id="tab-evolution">Evolución y Bitácora</button>
+                        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-celeste" id="tab-celeste">Referente Celeste y Pruebas</button>
+                        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-arch" id="tab-arch">Arquitectura Modular</button>
+                    </div>
+
+                    <div class="tab-panels">
+                        <!-- Mapa Mental UX/UI Gráfico + Inspector Teórico -->
+                        <div class="tab-panel active" role="tabpanel" id="panel-mindmap" aria-labelledby="tab-mindmap">
+                            <div class="mindmap-showcase">
+                                <div class="mindmap-stage-wrap" id="mindmap-stage-wrap">
+                                    <div class="mindmap-toolbar">
+                                        <div class="mindmap-toolbar-info">
+                                            <span class="pill pill-cyan">INFOGRAFÍA VECTORIAL SVG · 1600 × 1080</span>
+                                            <span class="mm-hint">Haz clic en cualquier rama del mapa para inspeccionar su sustento teórico</span>
+                                        </div>
+                                        <div class="mindmap-toolbar-actions">
+                                            <button type="button" class="btn btn-ghost btn-sm" id="btn-mm-reset" hidden>
+                                                Ver todas las ramas
+                                            </button>
+                                            <button type="button" class="btn btn-outline btn-sm" id="btn-expand-mm">
+                                                ⛶ Pantalla Completa
+                                            </button>
+                                            <button type="button" class="btn btn-outline btn-sm" id="btn-download-mm-svg">
+                                                ↓ Descargar SVG
+                                            </button>
+                                            <button type="button" class="btn btn-primary btn-sm" id="btn-download-mm-pdf">
+                                                ↓ Descargar PDF
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="mindmap-svg-host" id="mindmap-svg-host">
+                                        <!-- SVG generado por js/mindmap.js -->
+                                    </div>
+
+                                    <div class="mindmap-statusbar">
+                                        <span>Base conceptual: Curso <em>Introducción teórica al Diseño UX/UI</em> (Fierro &amp; Cañas) y bibliografía UNAD 213030.</span>
+                                        <span class="mm-export-status" id="mm-export-status" role="status" aria-live="polite"></span>
+                                    </div>
+                                </div>
+
+                                <aside class="mindmap-inspector glass-card" id="mindmap-inspector" aria-live="polite">
+                                    <div class="mm-inspector-head">
+                                        <div>
+                                            <span class="eyebrow" id="mm-tag">01 · GARRETT / SAZA</span>
+                                            <h4 id="mm-title">Experiencia de Usuario (UX)</h4>
+                                        </div>
+                                        <p id="mm-author" class="mm-author"></p>
+                                    </div>
+                                    <div class="mm-inspector-cols">
+                                        <div class="mm-block">
+                                            <strong>Aplicación en este Sitio Web:</strong>
+                                            <p id="mm-web"></p>
+                                        </div>
+                                        <div class="mm-block">
+                                            <strong>Aplicación en el Videojuego:</strong>
+                                            <p id="mm-game"></p>
+                                        </div>
+                                    </div>
+                                </aside>
+                            </div>
+                        </div>
+
+                        <!-- Evolución y Bitácora -->
+                        <div class="tab-panel" role="tabpanel" id="panel-evolution" aria-labelledby="tab-evolution" hidden>
+                            <div class="evolution-grid">
+                                <div class="glass-card">
+                                    <h3>Transformación: <code>runner_2d</code> → <code>UMBRAL Final</code></h3>
+                                    <div class="table-wrap">
+                                        <table class="data-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Antes (runner_2d)</th>
+                                                    <th>Después (UMBRAL Final)</th>
+                                                    <th>Impacto UX</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="evolution-table-body"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div class="glass-card">
+                                    <h3>Bitácora de Versiones</h3>
+                                    <ol class="timeline" id="version-timeline"></ol>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Referente Celeste y Usabilidad -->
+                        <div class="tab-panel" role="tabpanel" id="panel-celeste" aria-labelledby="tab-celeste" hidden>
+                            <div class="celeste-grid">
+                                <div class="glass-card">
+                                    <h3>Referente Internacional: <em>Celeste</em> (2018)</h3>
+                                    <p class="muted-intro">
+                                        Análisis comparativo enfocado en precisión de plataformas, aprendizaje progresivo y recuperación rápida sin frustración.
+                                    </p>
+                                    <div class="table-wrap">
+                                        <table class="data-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Problema Compartido</th>
+                                                    <th>Solución en Celeste</th>
+                                                    <th>Lección Transferida a UMBRAL</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="celeste-table-body"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div class="glass-card">
+                                    <h3>Evaluación Heurística y Protocolo Real</h3>
+                                    <p class="muted-intro">
+                                        El paquete técnico incluye el instrumento de prueba de usabilidad listo para aplicar con al menos 3 participantes del público objetivo (sin simular resultados no ejecutados).
+                                    </p>
+                                    <ul class="protocol-list" id="protocol-list"></ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Arquitectura Modular -->
+                        <div class="tab-panel" role="tabpanel" id="panel-arch" aria-labelledby="tab-arch" hidden>
+                            <div class="arch-grid" id="arch-container"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             8. EQUIPO DE DESARROLLO
+        ============================================================ -->
+        <section class="section section-alt" id="equipo" aria-labelledby="equipo-title">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Trabajo Colaborativo · ECBTI · Ingeniería Multimedia</span>
+                    <h2 id="equipo-title">Equipo de Desarrollo</h2>
+                    <p>
+                        Proyecto desarrollado colaborativamente en el curso <strong>Diseño Interactivo (213030)</strong> de la Universidad Nacional Abierta y a Distancia (UNAD) — Ibagué, Colombia, 2026.
+                    </p>
+                </div>
+
+                <div class="team-grid reveal" id="team-grid">
+                    <!-- Tarjetas de Diego Fernando Aroca Romero, Cristian David Cruz Gonzales y Greeisy Mishel Guillen Susunaga -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             9. RECURSOS, VERIFICACIÓN Y BIBLIOGRAFÍA APA
+        ============================================================ -->
+        <section class="section" id="recursos" aria-labelledby="recursos-title">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Créditos, Licencias y Rigor Académico</span>
+                    <h2 id="recursos-title">Recursos, Verificación y Referencias APA</h2>
+                    <p>
+                        Atribuciones abiertas de motor, audio y arte pixel art, lista interactiva de verificación multi-navegador (Paso 4 de la guía) y bibliografía completa en normas APA.
+                    </p>
+                </div>
+
+                <div class="resources-grid reveal">
+                    <article class="glass-card">
+                        <h3>Licencias y Atribución de Recursos</h3>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Recurso</th>
+                                        <th>Autor / Fuente</th>
+                                        <th>Licencia</th>
+                                        <th>Uso en UMBRAL</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="credits-table-body"></tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="glass-card">
+                        <h3>Lista de Verificación Multi-Navegador (Paso 4)</h3>
+                        <p class="muted-intro">Marca las pruebas realizadas en tu equipo (el estado se recuerda localmente para tu entrega):</p>
+                        <ul class="qa-checklist" id="qa-checklist"></ul>
+                    </article>
+                </div>
+
+                <article class="glass-card apa-card reveal">
+                    <h3>Referencias Bibliográficas (Normas APA 7.ª ed.)</h3>
+                    <ol class="apa-list" id="apa-list"></ol>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================================
+         PIE DE PÁGINA
+    ============================================================ -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img src="../UMBRAL_JUEGO_FINAL/assets/ui/logo.png" alt="UMBRAL" class="footer-logo pixel-art" width="191" height="35">
+                <p>
+                    Sitio web interactivo del proyecto <strong>UMBRAL: Escape de la última señal</strong>. Curso Diseño Interactivo (213030) · UNAD · 2026.
+                </p>
+            </div>
+            <div class="footer-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#jugar">Jugar Demo</a>
+                <a href="#juego">Propuesta</a>
+                <a href="#galeria">Galería</a>
+                <a href="#proceso">Proceso UX/UI</a>
+                <a href="#equipo">Equipo</a>
+                <a href="#top" class="back-top">Volver arriba ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+         MODAL LIGHTBOX PARA LA GALERÍA
+    ============================================================ -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+        <div class="lightbox-backdrop" data-lb-close></div>
+        <div class="lightbox-dialog">
+            <div class="lightbox-header">
+                <div>
+                    <span class="lb-counter" id="lb-counter">1 / 9</span>
+                    <h3 id="lb-title">Título de captura</h3>
+                </div>
+                <button type="button" class="lb-close" id="lb-close" aria-label="Cerrar visor de imagen">✕</button>
+            </div>
+            <div class="lightbox-stage">
+                <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Imagen anterior">‹</button>
+                <img src="" alt="" id="lb-img">
+                <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Siguiente imagen">›</button>
+            </div>
+            <p class="lightbox-caption" id="lb-caption"></p>
+        </div>
+    </div>
+
+    <!-- Scripts clásicos ordenados (compatibles con servidor local y file://) -->
+    <script src="js/data.js"></script>
+    <script src="js/mindmap.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

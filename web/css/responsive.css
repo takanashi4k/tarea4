@@ -1,0 +1,179 @@
+/* ==========================================================================
+   responsive.css — Adaptación multi-dispositivo (360px a escritorio) y
+   respeto por preferencias de movimiento reducido.
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+    .main-nav {
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        right: 0;
+        z-index: 950;
+        background: #060814;
+        border-bottom: 1px solid var(--border-strong);
+        padding: 1rem;
+        display: none;
+        box-shadow: 0 22px 40px rgba(0, 0, 0, 0.85);
+    }
+
+    .main-nav.is-open {
+        display: block;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.35rem;
+    }
+
+    .nav-link {
+        padding: 0.7rem 0.9rem;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+    }
+
+    .hero-grid,
+    .overview-grid,
+    .sector-body,
+    .controls-layout,
+    .mm-inspector-cols,
+    .evolution-grid,
+    .celeste-grid,
+    .resources-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sector-selector {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .cards-grid-3,
+    .gallery-grid,
+    .team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .section {
+        padding: 3.75rem 0;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 2.75rem 0 3.25rem;
+    }
+
+    .hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .arcade-footer-grid,
+    .mda-row,
+    .cards-grid-3,
+    .gallery-grid,
+    .team-grid,
+    .sector-lists {
+        grid-template-columns: 1fr;
+    }
+
+    .enemy-card.is-boss {
+        grid-column: span 1;
+    }
+
+    .sector-selector {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .keys-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .visor-portrait-wrap {
+        grid-template-columns: 1fr;
+    }
+
+    .spec-list > div {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+    }
+
+    .btn-icon-label {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: min(100% - 1.25rem, var(--container-max));
+    }
+
+    .header-actions .btn-primary {
+        display: none;
+    }
+
+    .hero-cta .btn {
+        width: 100%;
+    }
+
+    .sector-selector {
+        grid-template-columns: 1fr;
+    }
+
+    .keys-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .arcade-controls {
+        width: 100%;
+    }
+
+    .arcade-controls .btn {
+        flex: 1 1 auto;
+    }
+
+    .lb-nav {
+        width: 34px;
+        height: 44px;
+        font-size: 1.4rem;
+    }
+}
+
+/* Accesibilidad: reducir animaciones si el sistema operativo lo solicita */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .signal-canvas {
+        display: none;
+    }
+}
+
+/* Impresión limpia como PDF de respaldo enfocada en el mapa mental */
+@media print {
+    body * {
+        visibility: hidden !important;
+    }
+
+    #mindmap-svg-host,
+    #mindmap-svg-host * {
+        visibility: visible !important;
+    }
+
+    #mindmap-svg-host {
+        position: fixed;
+        inset: 0;
+        border: 0;
+        background: #060814;
+    }
+}

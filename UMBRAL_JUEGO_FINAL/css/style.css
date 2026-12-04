@@ -1,0 +1,28 @@
+/* style.css — Estilo de la página que contiene el juego.
+   El lienzo se escala para ocupar la ventana manteniendo la proporción 16:9. El modo de
+   ampliación (nítido o suavizado) lo decide main.js según el factor de escala, para evitar
+   manchas en los textos cuando el factor no es entero. */
+html, body {
+    margin: 0;
+    height: 100%;
+    background: radial-gradient(ellipse at center, #120a2e 0%, #04040c 75%);
+    overflow: hidden;
+}
+#game {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#game canvas {
+    box-shadow: 0 0 40px rgba(63, 244, 255, 0.25), 0 0 0 2px #2a1f55;
+    outline: none;
+}
+noscript {
+    color: #fff;
+    font: 18px sans-serif;
+    display: block;
+    text-align: center;
+    padding: 40px;
+}
